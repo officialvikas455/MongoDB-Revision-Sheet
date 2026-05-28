@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete MongoDB Revision Guide - MERN Stack | Vikas Gangwar</title>
+    <style>
+        :root {
+            --primary: #13aa52;
+            --primary-dark: #0f8a42;
+            --secondary: #2d3748;
+            --accent: #4299e1;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --gray: #718096;
+            --gray-light: #e2e8f0;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --info: #4299e1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(19, 170, 82, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .author-date {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            position: relative;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .nav-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .nav-item .number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .content-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+        
+        .section-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .section-title {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .card-title {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Code Blocks */
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .code-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .language {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .copy-btn {
+            background: transparent;
+            color: #a0aec0;
+            border: 1px solid #4a5568;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: #4a5568;
+            color: white;
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .data-table tr:hover {
+            background: var(--light);
+        }
+        
+        /* Special Boxes */
+        .note {
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            border-left: 4px solid #38b2ac;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .tip {
+            background: linear-gradient(135deg, #fefcbf 0%, #faf089 100%);
+            border-left: 4px solid #d69e2e;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        /* Lists */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            background: var(--success);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gray-light);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(19, 170, 82, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .print-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(19, 170, 82, 0.5);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: var(--gray);
+            border-top: 1px solid var(--gray-light);
+        }
+        
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .author-date {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .print-btn {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.75rem 1.5rem;
+            }
+        }
+        
+        @media print {
+            .print-btn, .progress-container {
+                display: none;
+            }
+            
+            body {
+                background: white;
+            }
+            
+            .content-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            
+            .header {
+                box-shadow: none;
+                border: 2px solid #000;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-database"></i> Complete MongoDB Revision Guide</h1>
+            <h2>Master MongoDB for MERN Stack Development</h2>
+            <div class="author-date">
+                <div class="badge">
+                    <i class="fas fa-user"></i> Made by Vikas Gangwar
+                </div>
+                <div class="badge">
+                    <i class="fas fa-calendar-alt"></i> Revision Date: December 21, 2025
+                </div>
+                <div class="badge">
+                    <i class="fas fa-code"></i> MERN Stack Focused
+                </div>
+            </div>
+        </header>
+        
+        <!-- Navigation -->
+        <div class="nav-container">
+            <h3 style="margin-bottom: 1rem; color: var(--secondary);"><i class="fas fa-bookmark"></i> Quick Navigation</h3>
+            <div class="nav-grid">
+                <div class="nav-item" onclick="scrollToSection('core-concepts')">
+                    <div class="number">1</div>
+                    <strong>Core Concepts</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">NoSQL, BSON, Documents</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('crud-operations')">
+                    <div class="number">2</div>
+                    <strong>CRUD Operations</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">Create, Read, Update, Delete</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('query-operators')">
+                    <div class="number">3</div>
+                    <strong>Query Operators</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">$eq, $gt, $in, $and, $or</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('aggregation')">
+                    <div class="number">4</div>
+                    <strong>Aggregation</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">Pipeline, $match, $group</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('indexing')">
+                    <div class="number">5</div>
+                    <strong>Indexing</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">Performance, Types, TTL</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('mongoose')">
+                    <div class="number">6</div>
+                    <strong>Mongoose ODM</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">Schemas, Models, Hooks</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('mern-patterns')">
+                    <div class="number">7</div>
+                    <strong>MERN Patterns</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">Express, Validation, Population</div>
+                </div>
+                <div class="nav-item" onclick="scrollToSection('cheatsheet')">
+                    <div class="number">8</div>
+                    <strong>Cheatsheet</strong>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem;">Quick Reference</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 1: Core Concepts -->
+        <section id="core-concepts" class="content-section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Core Concepts</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-cube"></i> NoSQL Database</h3>
+                <ul class="feature-list">
+                    <li>Non-relational, document-oriented database</li>
+                    <li>Schema-less design (flexible, dynamic schema)</li>
+                    <li>JSON-like documents (BSON - Binary JSON)</li>
+                    <li>Horizontal scalability with sharding</li>
+                    <li>High performance for read/write operations</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-file-code"></i> BSON Format</h3>
+                <p>BSON (Binary JSON) is the binary representation of JSON documents in MongoDB.</p>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>{
+  "_id": ObjectId("507f1f77bcf86cd799439011"),
+  "name": "John Doe",
+  "age": 30,
+  "email": "john@example.com",
+  "address": {
+    "street": "123 Main St",
+    "city": "New York"
+  },
+  "hobbies": ["reading", "coding", "gaming"],
+  "createdAt": ISODate("2023-01-01T00:00:00Z"),
+  "isActive": true,
+  "balance": 1500.75
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <strong><i class="fas fa-info-circle"></i> Note:</strong> BSON supports additional data types like Date, Binary, ObjectId, Decimal128, and more that JSON doesn't natively support.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-sitemap"></i> Data Hierarchy</h3>
+                <p>MongoDB organizes data in a specific hierarchy:</p>
+                
+                <div style="display: flex; justify-content: center; margin: 1.5rem 0;">
+                    <div style="text-align: center; padding: 1rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white; border-radius: 10px; width: 100%; max-width: 500px;">
+                        <div style="font-size: 1.2rem; font-weight: bold;">Database → Collections → Documents → Fields</div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <tr>
+                            <th>Level</th>
+                            <th>Description</th>
+                            <th>Analogous to RDBMS</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Database</strong></td>
+                            <td>Container for collections</td>
+                            <td>Database</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Collection</strong></td>
+                            <td>Group of documents (schema-less)</td>
+                            <td>Table</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Document</strong></td>
+                            <td>JSON-like record with key-value pairs</td>
+                            <td>Row</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Field</strong></td>
+                            <td>Key-value pair within a document</td>
+                            <td>Column</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: CRUD Operations -->
+        <section id="crud-operations" class="content-section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2 class="section-title">CRUD Operations</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-plus-circle"></i> Create Operations</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Insert single document
+db.users.insertOne({
+  name: "Alice",
+  age: 25,
+  email: "alice@example.com",
+  status: "active"
+});
+
+// Insert multiple documents
+db.users.insertMany([
+  { 
+    name: "Bob", 
+    age: 30,
+    email: "bob@example.com",
+    status: "active"
+  },
+  { 
+    name: "Charlie", 
+    age: 35,
+    email: "charlie@example.com",
+    status: "inactive"
+  }
+]);</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-search"></i> Read Operations</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Find all documents
+db.users.find();
+
+// Find with filter
+db.users.find({ age: { $gt: 25 } });
+
+// Find one document
+db.users.findOne({ name: "Alice" });
+
+// Projection (select specific fields)
+db.users.find({}, { name: 1, email: 1, _id: 0 });
+
+// Sort, limit, and skip
+db.users.find()
+  .sort({ age: -1 })      // Descending order
+  .limit(10)              // Limit to 10 results
+  .skip(5);               // Skip first 5 documents
+
+// Count documents
+db.users.countDocuments({ status: "active" });</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-edit"></i> Update Operations</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Update one document
+db.users.updateOne(
+  { name: "Alice" },
+  { $set: { age: 26, lastUpdated: new Date() } }
+);
+
+// Update multiple documents
+db.users.updateMany(
+  { status: "active" },
+  { $set: { lastLogin: new Date() } }
+);
+
+// Increment a value
+db.users.updateOne(
+  { _id: ObjectId("507f1f77bcf86cd799439011") },
+  { $inc: { loginCount: 1 } }
+);
+
+// Add to array
+db.users.updateOne(
+  { _id: ObjectId("507f1f77bcf86cd799439011") },
+  { $push: { hobbies: "swimming" } }
+);
+
+// Remove from array
+db.users.updateOne(
+  { _id: ObjectId("507f1f77bcf86cd799439011") },
+  { $pull: { hobbies: "gaming" } }
+);</pre>
+                </div>
+                
+                <div class="tip">
+                    <strong><i class="fas fa-lightbulb"></i> Tip:</strong> Always use update operators like <code>$set</code>, <code>$inc</code>, <code>$push</code> instead of replacing the entire document to avoid accidental data loss.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-trash-alt"></i> Delete Operations</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Delete one document
+db.users.deleteOne({ name: "Alice" });
+
+// Delete multiple documents
+db.users.deleteMany({ status: "inactive" });
+
+// Delete all documents in collection
+db.users.deleteMany({});
+
+// Alternative: drop collection
+db.users.drop();</pre>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Query Operators -->
+        <section id="query-operators" class="content-section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Query Operators</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-balance-scale"></i> Comparison Operators</h3>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <tr>
+                            <th>Operator</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td><code>$eq</code></td>
+                            <td>Equal to</td>
+                            <td><code>{ age: { $eq: 25 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$ne</code></td>
+                            <td>Not equal to</td>
+                            <td><code>{ status: { $ne: "inactive" } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$gt</code></td>
+                            <td>Greater than</td>
+                            <td><code>{ age: { $gt: 18 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$gte</code></td>
+                            <td>Greater than or equal to</td>
+                            <td><code>{ score: { $gte: 60 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$lt</code></td>
+                            <td>Less than</td>
+                            <td><code>{ age: { $lt: 65 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$lte</code></td>
+                            <td>Less than or equal to</td>
+                            <td><code>{ price: { $lte: 100 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$in</code></td>
+                            <td>In array</td>
+                            <td><code>{ role: { $in: ["admin", "editor"] } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$nin</code></td>
+                            <td>Not in array</td>
+                            <td><code>{ status: { $nin: ["banned", "pending"] } }</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-project-diagram"></i> Logical Operators</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// $and operator (implicit)
+db.users.find({
+  age: { $gte: 18 },
+  status: "active"
+});
+
+// $and operator (explicit)
+db.users.find({
+  $and: [
+    { age: { $gte: 18 } },
+    { age: { $lte: 65 } }
+  ]
+});
+
+// $or operator
+db.users.find({
+  $or: [
+    { role: "admin" },
+    { status: "active" }
+  ]
+});
+
+// $nor operator
+db.users.find({
+  $nor: [
+    { age: { $lt: 18 } },
+    { status: "inactive" }
+  ]
+});
+
+// $not operator
+db.users.find({
+  age: { $not: { $lt: 18 } }
+});</pre>
+                </div>
+                
+                <div class="tip">
+                    <strong><i class="fas fa-lightbulb"></i> Tip:</strong> MongoDB implicitly uses <code>$and</code> when you specify multiple conditions. Use explicit <code>$and</code> only when you need to apply the same operator multiple times to the same field.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-list"></i> Array Operators</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// $all - Array contains all specified elements
+db.users.find({
+  tags: { $all: ["mongodb", "nodejs"] }
+});
+
+// $elemMatch - Element matches all criteria
+db.users.find({
+  scores: {
+    $elemMatch: { $gte: 80, $lt: 90 }
+  }
+});
+
+// $size - Array size matches
+db.users.find({
+  hobbies: { $size: 3 }
+});
+
+// Query array by position
+db.users.find({
+  "hobbies.0": "reading"  // First hobby is "reading"
+});
+
+// Query specific array element
+db.users.find({
+  "addresses.city": "New York"
+});</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-cogs"></i> Complex Query Example</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Find active users between 18-65, 
+// who are either admins or have made a purchase
+db.users.find({
+  $and: [
+    { age: { $gte: 18, $lte: 65 } },
+    { status: "active" },
+    {
+      $or: [
+        { role: "admin" },
+        { totalPurchases: { $gt: 0 } }
+      ]
+    }
+  ]
+})
+.sort({ createdAt: -1 })
+.limit(20);</pre>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 4: Aggregation Framework -->
+        <section id="aggregation" class="content-section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2 class="section-title">Aggregation Framework</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-filter"></i> Aggregation Pipeline</h3>
+                <p>The aggregation pipeline processes documents through multiple stages, where each stage transforms the documents.</p>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>db.orders.aggregate([
+  // Stage 1: Filter documents
+  { $match: { status: "completed", orderDate: { $gte: ISODate("2023-01-01") } } },
+  
+  // Stage 2: Unwind array (deconstruct items array)
+  { $unwind: "$items" },
+  
+  // Stage 3: Group by product and calculate totals
+  { $group: {
+      _id: "$items.productId",
+      totalQuantity: { $sum: "$items.quantity" },
+      totalRevenue: { $sum: { $multiply: ["$items.quantity", "$items.price"] } },
+      orderCount: { $sum: 1 }
+    }
+  },
+  
+  // Stage 4: Lookup product details
+  { $lookup: {
+      from: "products",
+      localField: "_id",
+      foreignField: "_id",
+      as: "productDetails"
+    }
+  },
+  
+  // Stage 5: Unwind product details
+  { $unwind: "$productDetails" },
+  
+  // Stage 6: Project final output
+  { $project: {
+      productName: "$productDetails.name",
+      category: "$productDetails.category",
+      totalQuantity: 1,
+      totalRevenue: 1,
+      orderCount: 1,
+      avgOrderValue: { $divide: ["$totalRevenue", "$orderCount"] }
+    }
+  },
+  
+  // Stage 7: Sort by total revenue
+  { $sort: { totalRevenue: -1 } },
+  
+  // Stage 8: Limit to top 10
+  { $limit: 10 }
+]);</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-layer-group"></i> Common Pipeline Stages</h3>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <tr>
+                            <th>Stage</th>
+                            <th>Purpose</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td><code>$match</code></td>
+                            <td>Filter documents (like WHERE in SQL)</td>
+                            <td><code>{ $match: { status: "active" } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$group</code></td>
+                            <td>Group documents by expression</td>
+                            <td><code>{ $group: { _id: "$category", total: { $sum: "$amount" } } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$sort</code></td>
+                            <td>Sort documents</td>
+                            <td><code>{ $sort: { createdAt: -1 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$project</code></td>
+                            <td>Reshape documents (select fields)</td>
+                            <td><code>{ $project: { name: 1, email: 1, _id: 0 } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$lookup</code></td>
+                            <td>Left outer join with another collection</td>
+                            <td><code>{ $lookup: { from: "users", localField: "userId", foreignField: "_id", as: "user" } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$unwind</code></td>
+                            <td>Deconstruct array field</td>
+                            <td><code>{ $unwind: "$tags" }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$facet</code></td>
+                            <td>Multiple aggregations in one pipeline</td>
+                            <td><code>{ $facet: { stats: [...], tags: [...] } }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>$bucket</code></td>
+                            <td>Categorize documents into buckets</td>
+                            <td><code>{ $bucket: { groupBy: "$price", boundaries: [0, 100, 500, 1000] } }</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-calculator"></i> Aggregation Operators</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Arithmetic operators
+{ $add: ["$price", "$tax"] }
+{ $subtract: ["$total", "$discount"] }
+{ $multiply: ["$quantity", "$price"] }
+{ $divide: ["$total", "$items"] }
+
+// Comparison operators
+{ $eq: ["$status", "active"] }
+{ $gt: ["$score", 80] }
+{ $lt: ["$age", 18] }
+
+// String operators
+{ $concat: ["$firstName", " ", "$lastName"] }
+{ $toUpper: "$name" }
+{ $toLower: "$email" }
+{ $substr: ["$description", 0, 100] }
+
+// Date operators
+{ $year: "$createdAt" }
+{ $month: "$orderDate" }
+{ $dayOfMonth: "$birthday" }
+
+// Conditional operators
+{
+  $cond: {
+    if: { $gte: ["$score", 60] },
+    then: "Pass",
+    else: "Fail"
+  }
+}</pre>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Indexing -->
+        <section id="indexing" class="content-section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2 class="section-title">Indexing</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-rocket"></i> Creating Indexes</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Single field index (ascending order)
+db.users.createIndex({ email: 1 });
+
+// Single field index (descending order)
+db.users.createIndex({ createdAt: -1 });
+
+// Compound index
+db.users.createIndex({ lastName: 1, firstName: 1 });
+
+// Unique index
+db.users.createIndex({ username: 1 }, { unique: true });
+
+// Partial index (only on documents matching filter)
+db.users.createIndex(
+  { status: 1 },
+  { partialFilterExpression: { status: "active" } }
+);
+
+// TTL index (auto-delete documents after specified seconds)
+db.sessions.createIndex(
+  { lastAccess: 1 },
+  { expireAfterSeconds: 3600 } // 1 hour
+);
+
+// Text index for full-text search
+db.articles.createIndex(
+  { title: "text", content: "text" },
+  { weights: { title: 10, content: 5 } }
+);
+
+// Geospatial index (2dsphere for Earth-like sphere)
+db.places.createIndex({ location: "2dsphere" });
+
+// Hashed index (for hash-based sharding)
+db.users.createIndex({ _id: "hashed" });</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-th-list"></i> Index Types</h3>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Use Case</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Single Field</strong></td>
+                            <td>Index on one field</td>
+                            <td>Frequent queries on single field</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compound</strong></td>
+                            <td>Index on multiple fields</td>
+                            <td>Queries with multiple filter conditions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multikey</strong></td>
+                            <td>Index on array fields</td>
+                            <td>Querying array elements</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Text</strong></td>
+                            <td>For text search</td>
+                            <td>Full-text search on string content</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Geospatial</strong></td>
+                            <td>For location data</td>
+                            <td>Location-based queries</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hashed</strong></td>
+                            <td>Hash of field value</td>
+                            <td>Hash-based sharding</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TTL</strong></td>
+                            <td>Time-to-live</td>
+                            <td>Auto-expiring data (sessions, logs)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Partial</strong></td>
+                            <td>Only on subset of documents</td>
+                            <td>When index is only needed for some documents</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-tachometer-alt"></i> Index Management</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">MongoDB Shell</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// List all indexes on a collection
+db.users.getIndexes();
+
+// Get index size information
+db.users.totalIndexSize();
+
+// Drop an index
+db.users.dropIndex("email_1");
+
+// Drop all indexes (except _id)
+db.users.dropIndexes();
+
+// Rebuild all indexes
+db.users.reIndex();
+
+// Check if index is used
+db.users.find({ email: "test@example.com" }).explain("executionStats");
+
+// Create index in background (non-blocking)
+db.users.createIndex({ email: 1 }, { background: true });
+
+// Create sparse index (only index documents with the field)
+db.users.createIndex({ middleName: 1 }, { sparse: true });</pre>
+                </div>
+                
+                <div class="note">
+                    <strong><i class="fas fa-info-circle"></i> Note:</strong> MongoDB automatically creates a unique index on the <code>_id</code> field for all collections. This index cannot be dropped.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-line"></i> Index Best Practices</h3>
+                
+                <ul class="feature-list">
+                    <li>Create indexes on fields used in queries, sort operations, and updates</li>
+                    <li>Use compound indexes for queries with multiple filter conditions</li>
+                    <li>Order matters in compound indexes: equality → sort → range</li>
+                    <li>Use the ESR rule: Equality, Sort, Range when creating compound indexes</li>
+                    <li>Monitor index usage and remove unused indexes</li>
+                    <li>Use partial indexes when you only need to index a subset of documents</li>
+                    <li>Consider index size vs. performance trade-off</li>
+                    <li>Use covered queries when possible (query uses only indexed fields)</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Section 6: Mongoose ODM -->
+        <section id="mongoose" class="content-section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2 class="section-title">Mongoose ODM</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-table"></i> Schema Definition</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>const mongoose = require('mongoose');
+const { Schema } = mongoose;
+
+const userSchema = new Schema({
+  // Basic fields with validation
+  username: {
+    type: String,
+    required: [true, 'Username is required'],
+    unique: true,
+    trim: true,
+    minlength: [3, 'Username must be at least 3 characters'],
+    maxlength: [30, 'Username cannot exceed 30 characters'],
+    lowercase: true
+  },
+  
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email']
+  },
+  
+  password: {
+    type: String,
+    required: true,
+    minlength: 6,
+    select: false // Don't return password by default
+  },
+  
+  age: {
+    type: Number,
+    min: [18, 'Age must be at least 18'],
+    max: [100, 'Age cannot exceed 100']
+  },
+  
+  role: {
+    type: String,
+    enum: ['user', 'admin', 'moderator'],
+    default: 'user'
+  },
+  
+  isActive: {
+    type: Boolean,
+    default: true
+  },
+  
+  // Nested document
+  address: {
+    street: String,
+    city: String,
+    country: {
+      type: String,
+      default: 'USA'
+    },
+    zipCode: String
+  },
+  
+  // Array of strings
+  hobbies: [String],
+  
+  // Array of objects
+  education: [{
+    institution: String,
+    degree: String,
+    year: Number
+  }],
+  
+  // Reference to another model
+  friends: [{
+    type: Schema.Types.ObjectId,
+    ref: 'User'
+  }],
+  
+  // Timestamps
+  createdAt: {
+    type: Date,
+    default: Date.now,
+    immutable: true
+  },
+  
+  updatedAt: {
+    type: Date,
+    default: Date.now
+  }
+}, {
+  // Schema options
+  timestamps: true, // Adds createdAt and updatedAt automatically
+  toJSON: { virtuals: true },
+  toObject: { virtuals: true }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-cube"></i> Models & Methods</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Create model from schema
+const User = mongoose.model('User', userSchema);
+
+// Instance methods (available on document instances)
+userSchema.methods.getFullName = function() {
+  return `${this.firstName} ${this.lastName}`;
+};
+
+userSchema.methods.comparePassword = async function(candidatePassword) {
+  return await bcrypt.compare(candidatePassword, this.password);
+};
+
+// Static methods (available on model)
+userSchema.statics.findByEmail = function(email) {
+  return this.findOne({ email: new RegExp(email, 'i') });
+};
+
+userSchema.statics.getActiveUsers = function() {
+  return this.find({ isActive: true }).sort({ createdAt: -1 });
+};
+
+// Query helpers (chainable)
+userSchema.query.byName = function(name) {
+  return this.where({ name: new RegExp(name, 'i') });
+};
+
+// Usage: User.find().byName('john')
+
+// Virtuals (computed properties, not stored in DB)
+userSchema.virtual('fullName').get(function() {
+  return `${this.firstName} ${this.lastName}`;
+});
+
+userSchema.virtual('profileUrl').get(function() {
+  return `/users/${this.username}`;
+});</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-link"></i> Middleware (Hooks)</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Pre-save hook (runs before saving)
+userSchema.pre('save', async function(next) {
+  // Only hash password if modified
+  if (this.isModified('password')) {
+    this.password = await bcrypt.hash(this.password, 10);
+  }
+  
+  // Update timestamps
+  if (this.isNew) {
+    this.createdAt = new Date();
+  }
+  this.updatedAt = new Date();
+  
+  next();
+});
+
+// Post-save hook (runs after saving)
+userSchema.post('save', function(doc, next) {
+  console.log(`User ${doc._id} saved successfully`);
+  // Send welcome email, create profile, etc.
+  next();
+});
+
+// Pre-remove hook
+userSchema.pre('remove', async function(next) {
+  // Remove user's posts before removing user
+  await Post.deleteMany({ author: this._id });
+  next();
+});
+
+// Query middleware (runs before queries)
+userSchema.pre('find', function(next) {
+  // Automatically filter active users
+  this.where({ isActive: true });
+  next();
+});
+
+// Aggregation middleware
+userSchema.pre('aggregate', function(next) {
+  // Add match stage to filter active users
+  this.pipeline().unshift({ $match: { isActive: true } });
+  next();
+});
+
+// Validation middleware
+userSchema.pre('validate', function(next) {
+  if (this.username && this.username.length < 3) {
+    this.invalidate('username', 'Username must be at least 3 characters');
+  }
+  next();
+});</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-database"></i> CRUD with Mongoose</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// Create
+const newUser = await User.create({
+  username: 'john_doe',
+  email: 'john@example.com',
+  password: 'securepassword123'
+});
+
+// Find
+const users = await User.find({ role: 'admin' });
+const user = await User.findOne({ email: 'john@example.com' });
+const userById = await User.findById('507f1f77bcf86cd799439011');
+
+// Update
+const updatedUser = await User.findByIdAndUpdate(
+  '507f1f77bcf86cd799439011',
+  { $set: { isActive: false } },
+  { new: true, runValidators: true }
+);
+
+// Delete
+await User.findByIdAndDelete('507f1f77bcf86cd799439011');
+
+// Count
+const activeUserCount = await User.countDocuments({ isActive: true });
+
+// Complex query with population
+const userWithPosts = await User.findById(userId)
+  .populate({
+    path: 'posts',
+    match: { status: 'published' },
+    options: { sort: { createdAt: -1 }, limit: 10 },
+    populate: {
+      path: 'comments',
+      model: 'Comment'
+    }
+  })
+  .select('username email profilePicture')
+  .lean(); // Returns plain JavaScript object instead of Mongoose document
+
+// Aggregation with Mongoose
+const stats = await User.aggregate([
+  { $match: { isActive: true } },
+  { $group: {
+      _id: '$role',
+      count: { $sum: 1 },
+      avgAge: { $avg: '$age' }
+    }
+  },
+  { $sort: { count: -1 } }
+]);
+
+// Transaction
+const session = await mongoose.startSession();
+session.startTransaction();
+
+try {
+  const user = await User.create([{ username: 'alice' }], { session });
+  await Profile.create([{ userId: user[0]._id }], { session });
+  
+  await session.commitTransaction();
+} catch (error) {
+  await session.abortTransaction();
+  throw error;
+} finally {
+  session.endSession();
+}</pre>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 7: MERN Patterns -->
+        <section id="mern-patterns" class="content-section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2 class="section-title">MERN Stack Patterns</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-plug"></i> Express.js Connection</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// database.js
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGODB_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      useCreateIndex: true,
+      useFindAndModify: false,
+      poolSize: 10, // Maintain up to 10 socket connections
+      serverSelectionTimeoutMS: 5000, // Keep trying to send operations for 5 seconds
+      socketTimeoutMS: 45000, // Close sockets after 45 seconds of inactivity
+    });
+    
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    
+    // Connection events
+    mongoose.connection.on('connected', () => {
+      console.log('Mongoose connected to DB');
+    });
+    
+    mongoose.connection.on('error', (err) => {
+      console.error(`Mongoose connection error: ${err}`);
+    });
+    
+    mongoose.connection.on('disconnected', () => {
+      console.log('Mongoose disconnected');
+    });
+    
+    // Handle app termination
+    process.on('SIGINT', async () => {
+      await mongoose.connection.close();
+      console.log('Mongoose connection closed through app termination');
+      process.exit(0);
+    });
+    
+  } catch (error) {
+    console.error(`Error: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;
+
+// app.js
+const express = require('express');
+const connectDB = require('./config/database');
+require('dotenv').config();
+
+const app = express();
+
+// Connect to database
+connectDB();
+
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Routes
+app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/posts', require('./routes/postRoutes'));
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ 
+    success: false, 
+    message: 'Something went wrong!',
+    error: process.env.NODE_ENV === 'development' ? err.message : {}
+  });
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-route"></i> REST API with Express</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// controllers/userController.js
+const User = require('../models/User');
+
+// @desc    Get all users
+// @route   GET /api/users
+// @access  Private/Admin
+exports.getUsers = async (req, res, next) => {
+  try {
+    // Pagination
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    
+    // Search filter
+    let filter = {};
+    if (req.query.search) {
+      filter = {
+        $or: [
+          { name: { $regex: req.query.search, $options: 'i' } },
+          { email: { $regex: req.query.search, $options: 'i' } }
+        ]
+      };
+    }
+    
+    // Role filter
+    if (req.query.role) {
+      filter.role = req.query.role;
+    }
+    
+    // Get users with pagination
+    const users = await User.find(filter)
+      .select('-password')
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
+    
+    // Get total count
+    const total = await User.countDocuments(filter);
+    
+    res.status(200).json({
+      success: true,
+      count: users.length,
+      total,
+      totalPages: Math.ceil(total / limit),
+      currentPage: page,
+      data: users
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get single user
+// @route   GET /api/users/:id
+// @access  Private/Admin
+exports.getUser = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.params.id).select('-password');
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: `User not found with id ${req.params.id}`
+      });
+    }
+    
+    res.status(200).json({
+      success: true,
+      data: user
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Create user
+// @route   POST /api/users
+// @access  Private/Admin
+exports.createUser = async (req, res, next) => {
+  try {
+    const user = await User.create(req.body);
+    
+    // Remove password from response
+    user.password = undefined;
+    
+    res.status(201).json({
+      success: true,
+      data: user
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Update user
+// @route   PUT /api/users/:id
+// @access  Private/Admin
+exports.updateUser = async (req, res, next) => {
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      {
+        new: true,
+        runValidators: true
+      }
+    ).select('-password');
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: `User not found with id ${req.params.id}`
+      });
+    }
+    
+    res.status(200).json({
+      success: true,
+      data: user
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Delete user
+// @route   DELETE /api/users/:id
+// @access  Private/Admin
+exports.deleteUser = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.params.id);
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: `User not found with id ${req.params.id}`
+      });
+    }
+    
+    await user.remove();
+    
+    res.status(200).json({
+      success: true,
+      message: 'User deleted successfully'
+    });
+  } catch (error) {
+    next(error);
+  }
+};</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-user-shield"></i> Authentication & Authorization</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// models/User.js - Enhanced with auth
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+
+const userSchema = new Schema({
+  // ... other fields ...
+  
+  passwordResetToken: String,
+  passwordResetExpires: Date,
+  emailVerificationToken: String,
+  emailVerified: {
+    type: Boolean,
+    default: false
+  },
+  lastLogin: Date,
+  loginAttempts: {
+    type: Number,
+    default: 0
+  },
+  lockUntil: Date
+});
+
+// Generate JWT Token
+userSchema.methods.generateAuthToken = function() {
+  return jwt.sign(
+    { id: this._id, role: this.role },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRE }
+  );
+};
+
+// Generate password reset token
+userSchema.methods.generatePasswordResetToken = function() {
+  const resetToken = crypto.randomBytes(20).toString('hex');
+  
+  // Hash token and set to resetPasswordToken field
+  this.passwordResetToken = crypto
+    .createHash('sha256')
+    .update(resetToken)
+    .digest('hex');
+    
+  // Set expire (10 minutes)
+  this.passwordResetExpires = Date.now() + 10 * 60 * 1000;
+  
+  return resetToken;
+};
+
+// Check if account is locked
+userSchema.virtual('isLocked').get(function() {
+  return !!(this.lockUntil && this.lockUntil > Date.now());
+});
+
+// Increment login attempts
+userSchema.methods.incrementLoginAttempts = function() {
+  // If we have a previous lock that has expired, restart at 1
+  if (this.lockUntil && this.lockUntil < Date.now()) {
+    return this.updateOne({
+      $set: { loginAttempts: 1 },
+      $unset: { lockUntil: 1 }
+    });
+  }
+  
+  // Otherwise increment
+  const updates = { $inc: { loginAttempts: 1 } };
+  
+  // Lock the account if we've reached max attempts and it's not locked already
+  if (this.loginAttempts + 1 >= 5 && !this.isLocked) {
+    updates.$set = { lockUntil: Date.now() + 15 * 60 * 1000 }; // 15 minutes
+  }
+  
+  return this.updateOne(updates);
+};
+
+// Reset login attempts after successful login
+userSchema.methods.resetLoginAttempts = function() {
+  return this.updateOne({
+    $set: { loginAttempts: 0 },
+    $unset: { lockUntil: 1 }
+  });
+};</pre>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-bar"></i> Advanced Query Patterns</h3>
+                
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span class="language">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre>// 1. Text search with relevance scoring
+const results = await Product.find(
+  { $text: { $search: "laptop gaming" } },
+  { score: { $meta: "textScore" } }
+).sort({ score: { $meta: "textScore" } });
+
+// 2. Geospatial queries
+const nearbyStores = await Store.find({
+  location: {
+    $near: {
+      $geometry: {
+        type: "Point",
+        coordinates: [longitude, latitude]
+      },
+      $maxDistance: 5000 // 5km radius
+    }
+  }
+});
+
+// 3. Faceted search (multiple filters)
+const facetQuery = Product.aggregate([
+  { $match: { category: "electronics" } },
+  { $facet: {
+      "byBrand": [
+        { $group: { _id: "$brand", count: { $sum: 1 } } }
+      ],
+      "byPrice": [
+        { $bucket: {
+            groupBy: "$price",
+            boundaries: [0, 100, 500, 1000, 5000],
+            default: "5000+"
+          }
+        }
+      ],
+      "byRating": [
+        { $match: { rating: { $exists: true } } },
+        { $bucket: {
+            groupBy: "$rating",
+            boundaries: [0, 1, 2, 3, 4, 5],
+            default: "No Rating"
+          }
+        }
+      ]
+    }
+  }
+]);
+
+// 4. Recursive population (for nested comments)
+const getNestedComments = async (postId) => {
+  return await Comment.aggregate([
+    { $match: { post: mongoose.Types.ObjectId(postId) } },
+    {
+      $graphLookup: {
+        from: "comments",
+        startWith: "$_id",
+        connectFromField: "_id",
+        connectToField: "parent",
+        as: "replies",
+        depthField: "depth"
+      }
+    },
+    { $match: { parent: null } } // Get only top-level comments
+  ]);
+};
+
+// 5. Change streams (real-time updates)
+const changeStream = Order.watch();
+changeStream.on('change', (change) => {
+  // Handle real-time updates
+  io.emit('order-updated', change);
+});
+
+// 6. Bulk operations
+const bulkOps = Order.collection.initializeUnorderedBulkOp();
+orders.forEach(order => {
+  bulkOps.find({ _id: order._id }).updateOne({ $set: order });
+});
+await bulkOps.execute();</pre>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 8: Cheatsheet -->
+        <section id="cheatsheet" class="content-section">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <h2 class="section-title">Quick Reference Cheatsheet</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-terminal"></i> MongoDB Shell Commands</h3>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td><code>show dbs</code></td>
+                            <td>List all databases</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><code>use dbname</code></td>
+                            <td>Switch to database</td>
+                            <td><code>use mydb</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>show collections</code></td>
+                            <td>List collections in current db</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><code>db.collection.find()</code></td>
+                            <td>Find all documents</td>
+                            <td><code>db.users.find()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>db.collection.count()</code></td>
+                            <td>Count documents</td>
+                            <td><code>db.users.count()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>db.collection.drop()</code></td>
+                            <td>Drop collection</td>
+                            <td><code>db.users.drop()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>db.dropDatabase()</code></td>
+                            <td>Drop current database</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><code>db.help()</code></td>
+                            <td>Show database help</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><code>db.collection.help()</code></td>
+                            <td>Show collection help</td>
+                            <td><code>db.users.help()</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-bolt"></i> Performance Tips</h3>
+                
+                <div class="tip">
+                    <strong><i class="fas fa-lightbulb"></i> Critical Performance Tips:</strong>
+                    <ol style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li><strong>Use indexes wisely:</strong> Create indexes on frequently queried fields</li>
+                        <li><strong>Use projection:</strong> Select only needed fields with <code>.select()</code></li>
+                        <li><strong>Avoid <code>$where</code>:</strong> It's JavaScript-based and slow</li>
+                        <li><strong>Use pagination:</strong> Always limit results with <code>.limit()</code></li>
+                        <li><strong>Monitor queries:</strong> Use <code>.explain()</code> to analyze query performance</li>
+                        <li><strong>Use covered queries:</strong> When query uses only indexed fields</li>
+                        <li><strong>Avoid large <code>.skip()</code>:</strong> Use range queries instead for pagination</li>
+                        <li><strong>Use <code>.lean()</code>:</strong> Returns plain objects, faster than Mongoose documents</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h3>
+                
+                <div class="warning">
+                    <strong><i class="fas fa-exclamation-circle"></i> Avoid These Common Mistakes:</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li>Not handling connection errors and reconnections</li>
+                        <li>Using string IDs instead of ObjectId for references</li>
+                        <li>Not validating user input at schema level</li>
+                        <li>Forgetting to use <code>$set</code> in updates (replaces entire doc)</li>
+                        <li>Not using transactions for multi-document operations</li>
+                        <li>Creating too many indexes (slows down writes)</li>
+                        <li>Not setting query timeouts</li>
+                        <li>Ignoring the <code>N+1 query problem</code> in population</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-shield-alt"></i> Security Checklist</h3>
+                
+                <ul class="feature-list">
+                    <li>✅ Enable authentication in MongoDB</li>
+                    <li>✅ Use environment variables for credentials</li>
+                    <li>✅ Implement role-based access control</li>
+                    <li>✅ Validate all user inputs</li>
+                    <li>✅ Use SSL/TLS for connections</li>
+                    <li>✅ Hash passwords with bcrypt</li>
+                    <li>✅ Implement rate limiting</li>
+                    <li>✅ Sanitize user inputs to prevent NoSQL injection</li>
+                    <li>✅ Regular backups</li>
+                    <li>✅ Keep MongoDB updated</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-graduation-cap"></i> Study Resources</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div style="background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%); color: white; padding: 1rem; border-radius: 8px;">
+                        <strong><i class="fas fa-book"></i> Official Docs</strong>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">docs.mongodb.com</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); color: white; padding: 1rem; border-radius: 8px;">
+                        <strong><i class="fas fa-book"></i> Mongoose Docs</strong>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">mongoosejs.com</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%); color: white; padding: 1rem; border-radius: 8px;">
+                        <strong><i class="fas fa-video"></i> MongoDB University</strong>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">university.mongodb.com</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%); color: white; padding: 1rem; border-radius: 8px;">
+                        <strong><i class="fas fa-tools"></i> MongoDB Compass</strong>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">GUI for MongoDB</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div style="margin-bottom: 1rem;">
+                <div style="font-size: 1.2rem; font-weight: bold; color: var(--primary);">Made by Vikas Gangwar</div>
+                <div style="color: var(--gray); margin-top: 0.5rem;">Complete MongoDB Revision Guide for MERN Stack</div>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem;">
+                <div><i class="fas fa-calendar-alt"></i> Revision Date: December 21, 2025</div>
+                <div><i class="fas fa-code"></i> MERN Stack Focus</div>
+                <div><i class="fas fa-database"></i> MongoDB Mastery</div>
+            </div>
+            <div style="margin-top: 1.5rem; font-size: 0.9rem;">
+                <p>Happy Learning! 🚀 Use this guide to master MongoDB for your MERN stack projects.</p>
+                <p style="margin-top: 0.5rem;">Press <strong>Ctrl+P</strong> to save as PDF for offline study.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Save as PDF / Print
+    </button>
+    
+    <script>
+        // Copy code functionality
+        function copyCode(button) {
+            const codeBlock = button.parentElement.parentElement;
+            const code = codeBlock.querySelector('pre').innerText;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.background = '#48bb78';
+                button.style.color = 'white';
+                button.style.border = 'none';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = 'transparent';
+                    button.style.color = '#a0aec0';
+                    button.style.border = '1px solid #4a5568';
+                }, 2000);
+            });
+        }
+        
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const offset = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + "%";
+        });
+        
+        // Add print instructions
+        window.addEventListener('beforeprint', () => {
+            alert('For best results, select "Save as PDF" and enable "Background graphics" in print settings.');
+        });
+        
+        // Highlight current section in navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.content-section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 100)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                const targetSection = item.getAttribute('onclick').match(/'([^']+)'/)[1];
+                if (targetSection === currentSection) {
+                    item.classList.add('active');
+                    item.style.background = 'linear-gradient(135deg, #13aa52 0%, #0f8a42 100%)';
+                    item.style.color = 'white';
+                } else {
+                    item.style.background = '';
+                    item.style.color = '';
+                }
+            });
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('MongoDB Revision Guide loaded successfully!');
+        });
+    </script>
+</body>
+</html>
